@@ -1,0 +1,19 @@
+# PostgreSQL for local development: `docker compose up -d db`, then `alembic upgrade head`.
+# Credentials match the defaults in .env.example (rada / rada / rada).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: rada
+      POSTGRES_PASSWORD: rada
+      POSTGRES_DB: rada
+    ports:
+      - "5432:5432"
+    volumes:
+      - rada-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rada"]
+      interval: 5s
+      retries: 10
+volumes:
+  rada-db:
