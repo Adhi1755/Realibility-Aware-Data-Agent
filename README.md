@@ -69,7 +69,11 @@ re-checked. Generated prose is checked against the computed results so it cannot
 - **Reliability score** — conclusion agreement, significance stability, effect stability, audit pass rate and data
   quality, weighted (weights configurable in `.env`), with every component explained.
 - **Reports and provenance** — a single `FinalReport` per analysis, full lineage, reruns with comparison.
-- **Accounts** — email + password, scrypt hashing, signed bearer tokens, login throttling, per-user data isolation.
+- **Plain-language answers** — every effect question is answered first in everyday words (what the data says, how big the
+  effect is, what else moves the outcome, how sure RADA is, and a reminder that association is not cause), built
+  deterministically from the computed results in `app/services/plain_answer.py`.
+- **Accounts** — email + password or **Sign in with Google**, scrypt hashing, signed bearer tokens, login throttling,
+  per-user data isolation.
 - **Chat UI** — Next.js app with chat history, dataset preview, readiness workspace, live workflow progress and
   light/dark themes.
 
@@ -87,7 +91,7 @@ app/
   engine/         verified query engine: intent → plan → validate → execute → verify → explain → record
   readiness/      data-readiness workspace, transformations, gate
   services/       planner, multiverse, auditor, reliability, report builder, workflow orchestrator, LLM providers
-alembic/          database migrations (0001 … 0008)
+alembic/          database migrations (0001 … 0009)
 frontend/         Next.js 16 · React 19 · Tailwind 4 · TanStack Query (see frontend/README.md)
 tests/            pytest suite (SQLite in-memory, no PostgreSQL needed)
 scripts/          evaluation scripts that regenerate the reports in docs/
@@ -112,7 +116,7 @@ make db                                    # PostgreSQL 16 in Docker (rada/rada/
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 cp .env.example .env                       # add GEMINI_API_KEY, or set LLM_PROVIDER=mock to try it without a key
-alembic upgrade head                       # create the tables
+alembic upgrade head                       # create the tables (migrations 0001-0009)
 uvicorn app.main:app --reload              # http://localhost:8000/docs
 
 # 3. frontend (new terminal)
@@ -142,6 +146,7 @@ All settings are environment variables (see [.env.example](.env.example)). The m
 | `LLM_PROVIDER`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | `gemini` | AI provider |
 | `AUTH_SECRET_KEY` | dev key in `storage/.auth_secret` | **Required** when `APP_ENV` is not `development` |
 | `AUTH_TOKEN_TTL_MINUTES` | 720 | Session length |
+| `GOOGLE_CLIENT_ID` | empty (disabled) | Enables "Continue with Google" (see [Authentication](#authentication)) |
 | `CORS_ORIGINS` | `http://localhost:3000` | Allowed frontend origins |
 | `MAX_UPLOAD_SIZE_MB` | 50 | Upload limit |
 | `MULTIVERSE_MAX_RUNS` | 30 | Specifications per analysis |
@@ -160,9 +165,30 @@ needs no running database. `GET /health` returns 503 when the database is unreac
 
 ## Authentication
 
-Local accounts: `POST /api/v1/auth/register`, `/login`, `GET /auth/me`. Passwords are hashed with scrypt, tokens are
-HS256-signed, failed sign-ins are throttled (429), and every data endpoint only returns the signed-in user's own
-datasets and analyses.
+Two ways in, one session type. Both return the same signed bearer token, and every data endpoint only returns the
+signed-in user's own datasets and analyses.
+
+| Method | Endpoint |
+|---|---|
+| Email + password | `POST /api/v1/auth/register`, `POST /api/v1/auth/login` (scrypt hashes, failed sign-ins throttled with 429) |
+| Google | `POST /api/v1/auth/google` with the Google ID token; `GET /api/v1/auth/config` tells the UI whether Google is enabled |
+| Current user | `GET /api/v1/auth/me` |
+
+### Enabling Google sign-in
+
+1. In [Google Cloud Console → APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials) create an
+   **OAuth client ID** of type **Web application**.
+2. Add `http://localhost:3000` (and your production origin) under **Authorized JavaScript origins**. No redirect URI is needed.
+3. Put the client id in the backend `.env`, then restart the API:
+   ```
+   GOOGLE_CLIENT_ID=1234567890-abc.apps.googleusercontent.com
+   ```
+4. Run `alembic upgrade head` once (migration `0009` adds `users.google_sub`).
+
+The frontend reads the client id from `/auth/config`, so it needs no extra setting; with `GOOGLE_CLIENT_ID` empty the Google
+button is hidden. The backend verifies every token with Google, and only accepts one that was issued to **your** client
+id, by Google, for a **verified** email. Signing in with Google creates an account on first use; if a password account
+with the same email already exists, the two are linked. Accounts created through Google have no usable password.
 
 ---
 
