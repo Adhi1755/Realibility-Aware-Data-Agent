@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Request, status
 
 from app.api.deps import AuthServiceDep, CurrentUser
-from app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse, UserRead
+from app.core.config import get_settings
+from app.schemas.auth import AuthConfig, GoogleLoginRequest, LoginRequest, RegisterRequest, TokenResponse, UserRead
 from app.schemas.common import ErrorResponse
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -29,3 +30,19 @@ async def login(payload: LoginRequest, request: Request, service: AuthServiceDep
 @router.get("/me", response_model=UserRead, responses={401: {"model": ErrorResponse}})
 async def me(user: CurrentUser):
     return user
+
+
+@router.get("/config", response_model=AuthConfig)
+async def auth_config():
+    """Public: which sign-in options this server offers (the frontend shows 'Continue with Google' only when enabled)."""
+    return AuthConfig(google_client_id=get_settings().google_client_id or None)
+
+
+@router.post(
+    "/google",
+    response_model=TokenResponse,
+    responses={401: {"model": ErrorResponse}, 503: {"model": ErrorResponse}},
+)
+async def google_login(payload: GoogleLoginRequest, service: AuthServiceDep):
+    """Exchange a Google ID token for a RADA bearer token. Creates the account on first use; links it if the email already has one."""
+    return await service.login_with_google(payload.credential)

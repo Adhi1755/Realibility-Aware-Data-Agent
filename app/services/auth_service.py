@@ -14,6 +14,8 @@ from app.core.exceptions import ConflictError, TooManyRequestsError, Unauthorize
 from app.core.logging import get_logger
 from app.core.security import TokenError, create_access_token, decode_access_token, hash_password, verify_password
 from app.models import Dataset, User
+from app.models.user import GOOGLE_ONLY_HASH
+from app.services.google_identity import GoogleVerifier
 from app.schemas.auth import RegisterRequest, TokenResponse, UserRead
 
 logger = get_logger(__name__)
@@ -54,8 +56,16 @@ class LoginThrottle:
 
 
 class AuthService:
-    def __init__(self, session: AsyncSession, secret: str, token_ttl_seconds: int, throttle: LoginThrottle) -> None:
+    def __init__(
+        self,
+        session: AsyncSession,
+        secret: str,
+        token_ttl_seconds: int,
+        throttle: LoginThrottle,
+        google_verifier: GoogleVerifier | None = None,
+    ) -> None:
         self.session = session
+        self.google_verifier = google_verifier
         self.secret = secret
         self.ttl = token_ttl_seconds
         self.throttle = throttle
@@ -100,6 +110,37 @@ class AuthService:
             self.throttle.failed(key)
             raise UnauthorizedError(_BAD_CREDENTIALS)
         self.throttle.succeeded(key)
+        return self._token_response(user)
+
+    async def login_with_google(self, credential: str) -> TokenResponse:
+        """Sign in (or sign up) with a Google ID token.
+
+        Known Google account -> sign in. Otherwise an existing local account with the same verified email is linked
+        to it; otherwise a new account is created (with no usable password).
+        """
+        if self.google_verifier is None:
+            raise UnauthorizedError("Sign in with Google is not available.")
+        identity = await self.google_verifier(credential)
+        user = await self.session.scalar(select(User).where(User.google_sub == identity.sub))
+        if user is None:
+            user = await self.session.scalar(select(User).where(User.email == identity.email))
+            if user is not None:
+                user.google_sub = identity.sub
+            else:
+                is_first = (await self.session.scalar(select(func.count()).select_from(User)) or 0) == 0
+                user = User(email=identity.email, name=identity.name, password_hash=GOOGLE_ONLY_HASH, google_sub=identity.sub)
+                self.session.add(user)
+                try:
+                    await self.session.flush()
+                    if is_first:
+                        await self.session.execute(update(Dataset).where(Dataset.owner_id.is_(None)).values(owner_id=user.id))
+                except IntegrityError:  # a concurrent first sign-in created the same account
+                    await self.session.rollback()
+                    user = await self.session.scalar(select(User).where(User.email == identity.email))
+                    if user is None:
+                        raise UnauthorizedError("Google sign-in failed. Try again.") from None
+            await self.session.commit()
+            logger.info("user_google_sign_in", extra={"user_id": str(user.id)})
         return self._token_response(user)
 
     async def user_from_token(self, token: str) -> User:
