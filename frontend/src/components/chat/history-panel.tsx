@@ -10,7 +10,7 @@ import type { Conversation } from "@/lib/chat/types";
 import { cn } from "@/lib/utils/cn";
 import { ThemeToggle } from "./theme-toggle";
 
-const card = "flex w-full items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-sm text-muted transition-colors hover:bg-hover hover:text-fg";
+const card = "flex w-full items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-muted transition-colors hover:bg-hover hover:text-fg";
 
 type Actions = { onDelete: (id: string) => void; onRename: (id: string, title: string) => void; onPin: (id: string) => void; onNavigate?: () => void };
 
@@ -38,7 +38,7 @@ function ChatRow({ c, active, actions }: { c: Conversation; active: boolean; act
   return (
     <li ref={box} className="group relative">
       {rename !== null ? (
-        <form onSubmit={(e) => { e.preventDefault(); commit(); }} className="flex items-center gap-1 rounded-2xl border border-accent/60 bg-white px-3 py-2">
+        <form onSubmit={(e) => { e.preventDefault(); commit(); }} className="flex items-center gap-1 rounded-2xl border border-accent/60 bg-surface px-3 py-2">
           <input autoFocus value={rename} maxLength={80} aria-label="Chat name" onChange={(e) => setRename(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setRename(null)}
             className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none" />
           <button type="submit" aria-label="Save name" className="rounded-md p-1 text-ok hover:bg-hover"><Check className="size-4" aria-hidden /></button>
@@ -48,7 +48,7 @@ function ChatRow({ c, active, actions }: { c: Conversation; active: boolean; act
         <>
           <Link href={`/chat/${c.id}`} onClick={actions.onNavigate} title={`${c.title} — ${c.dataset?.name ?? "no dataset"}`} aria-current={active ? "page" : undefined}
             className={cn("flex items-center gap-3 rounded-2xl border px-4 py-3 pr-11 text-sm transition-colors",
-              active ? "border-border bg-white text-fg shadow-sm" : "border-transparent text-muted hover:bg-hover hover:text-fg")}>
+              active ? "border-border bg-surface text-fg shadow-sm" : "border-transparent text-muted hover:bg-hover hover:text-fg")}>
             {c.pinned ? <Pin className="size-4 shrink-0 text-accent" aria-hidden /> : <MessageSquare className="size-4 shrink-0" aria-hidden />}
             <span className="truncate">{c.title}</span>
           </Link>
@@ -59,7 +59,7 @@ function ChatRow({ c, active, actions }: { c: Conversation; active: boolean; act
         </>
       )}
       {menu && (
-        <div role="menu" className="absolute right-1 top-full z-30 mt-1 w-44 rounded-xl border border-border-strong bg-white p-1 shadow-soft">
+        <div role="menu" className="absolute right-1 top-full z-30 mt-1 w-44 rounded-xl border border-border-strong bg-surface p-1 shadow-soft">
           <button role="menuitem" type="button" onClick={() => { actions.onPin(c.id); setMenu(false); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-muted hover:bg-hover hover:text-fg">
             {c.pinned ? <PinOff className="size-4" aria-hidden /> : <Pin className="size-4" aria-hidden />}{c.pinned ? "Unpin" : "Pin to top"}
           </button>
@@ -140,7 +140,7 @@ export function HistoryPanel({
         })}
       </nav>
 
-      <div className="m-4 flex items-center gap-3 rounded-2xl border border-border bg-white p-3">
+      <div className="m-4 flex items-center gap-3 rounded-2xl border border-border bg-surface p-3">
         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-fg text-sm font-semibold uppercase text-bg">{session.name.slice(0, 1)}</span>
         <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium leading-tight">{session.name}</p><p className="truncate text-xs text-faint">{session.email}</p></div>
         <ThemeToggle />

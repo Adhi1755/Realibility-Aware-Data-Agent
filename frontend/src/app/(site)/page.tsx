@@ -17,7 +17,7 @@ export default function LandingPage() {
       <Method />
       <div id="evidence"><ReportPreview /></div>
       <Contrast />
-      <section className="relative overflow-hidden bg-white">
+      <section className="relative overflow-hidden bg-surface">
         <FloatField density={45} />
         <div className="relative mx-auto max-w-4xl px-5 py-32 text-center">
           <h2 className="display text-[clamp(2.2rem,6vw,4.4rem)]">Upload your data. Ask a question. <span className="text-aurora">See the proof.</span></h2>

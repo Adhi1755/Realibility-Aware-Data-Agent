@@ -24,7 +24,7 @@ export function TopNav() {
   }, []);
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300", scrolled || open ? "bg-white/85 shadow-[0_1px_0_var(--border)] backdrop-blur-xl" : "bg-transparent")}>
+    <header className={cn("fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300", scrolled || open ? "bg-surface/85 shadow-[0_1px_0_var(--border)] backdrop-blur-xl" : "bg-transparent")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Logo />
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
@@ -40,7 +40,7 @@ export function TopNav() {
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="mx-4 mb-4 flex flex-col gap-1 rounded-3xl border border-border bg-white p-3 shadow-soft md:hidden">
+        <nav aria-label="Mobile" className="mx-4 mb-4 flex flex-col gap-1 rounded-3xl border border-border bg-surface p-3 shadow-soft md:hidden">
           {LINKS.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-2xl px-4 py-3 text-fg hover:bg-hover">{l.label}</Link>)}
           <Link href={cta.href} onClick={() => setOpen(false)} className="mt-1 inline-flex h-12 items-center justify-center rounded-full bg-action text-action-fg">{cta.label}</Link>
         </nav>

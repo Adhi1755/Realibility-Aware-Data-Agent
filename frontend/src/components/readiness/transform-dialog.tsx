@@ -13,7 +13,7 @@ import type { Recommendation, TransformSpecInput } from "@/types/api";
 import { DATE_FORMAT_LABEL, KIND_LABEL, SUPPORTED_DATE_FORMATS } from "./labels";
 
 type Spec = TransformSpecInput;
-const field = "h-9 rounded-lg border border-border-strong bg-white px-3 text-sm outline-none focus:border-fg";
+const field = "h-9 rounded-lg border border-border-strong bg-surface px-3 text-sm outline-none focus:border-fg";
 const STATUS_TEXT: Record<string, { label: string; cls: string }> = {
   valid_conversion: { label: "Valid conversion", cls: "text-ok" }, requires_handling: { label: "Requires handling", cls: "text-fail" }, becomes_missing: { label: "Becomes missing", cls: "text-warn" },
   changed: { label: "Changed", cls: "text-accent" }, removed: { label: "Removed", cls: "text-fail" }, unchanged: { label: "Unchanged", cls: "text-faint" },

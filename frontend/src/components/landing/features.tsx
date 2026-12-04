@@ -6,7 +6,7 @@ import { useMotion } from "@/hooks/use-gsap";
 import { gsap } from "@/lib/gsap";
 
 function Mini({ children }: { children: ReactNode }) {
-  return <div className="glow-frame p-3 sm:p-5"><div className="rounded-3xl border border-border bg-white p-5 text-left shadow-soft sm:p-6">{children}</div></div>;
+  return <div className="glow-frame p-3 sm:p-5"><div className="rounded-3xl border border-border bg-surface p-5 text-left shadow-soft sm:p-6">{children}</div></div>;
 }
 
 function VerifiedVisual() {
@@ -72,7 +72,7 @@ export function Features() {
     gsap.fromTo(el.querySelectorAll("[data-card]"), { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: el.querySelector("[data-cards]"), start: "top 85%", once: true } });
   });
   return (
-    <section ref={root} id="features" className="bg-white">
+    <section ref={root} id="features" className="bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
         <h2 className="display mx-auto max-w-3xl text-center text-[clamp(2rem,5vw,3.6rem)]">Trust you can inspect, not just a confident answer.</h2>
         <div className="mt-24 space-y-32">

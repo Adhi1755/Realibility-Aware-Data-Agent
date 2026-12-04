@@ -55,7 +55,7 @@ export function ColumnsTab({ datasetId, columns, onOpenTransform }: { datasetId:
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <label className="relative"><span className="sr-only">Search columns</span><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search columns" className="h-10 w-60 rounded-full border border-border-strong bg-white pl-9 pr-4 text-sm outline-none focus:border-fg" /></label>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search columns" className="h-10 w-60 rounded-full border border-border-strong bg-surface pl-9 pr-4 text-sm outline-none focus:border-fg" /></label>
         <div role="group" aria-label="Filter columns" className="flex flex-wrap gap-1.5">{FILTERS.map(([v, l]) => <button key={v} type="button" aria-pressed={filter === v} onClick={() => setFilter(v)} className={cn("rounded-full border px-3.5 py-1.5 text-sm transition-colors", filter === v ? "border-fg bg-fg text-bg" : "border-border-strong text-muted hover:bg-hover")}>{l}</button>)}</div>
         <p className="ml-auto text-xs text-faint">{rows.length} of {columns.length} columns</p>
       </div>

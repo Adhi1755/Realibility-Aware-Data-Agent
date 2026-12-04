@@ -36,7 +36,7 @@ export function Hero() {
   });
 
   return (
-    <section ref={root} id="home" className="relative overflow-hidden bg-white">
+    <section ref={root} id="home" className="relative overflow-hidden bg-surface">
       <div className="mesh" aria-hidden><i /><i /><i /></div>
       <FloatField density={70} />
       <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-36 text-center sm:pt-44">
@@ -57,7 +57,7 @@ export function Hero() {
           <Link href="/signin" className="group shine inline-flex h-12 items-center gap-2 rounded-full bg-action px-7 text-[15px] font-medium text-action-fg transition-transform hover:scale-[1.04]">
             Start analyzing <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
-          <Link href="#features" className="inline-flex h-12 items-center rounded-full border border-border-strong bg-white px-7 text-[15px] font-medium text-fg transition-colors hover:bg-hover">See how it works</Link>
+          <Link href="#features" className="inline-flex h-12 items-center rounded-full border border-border-strong bg-surface px-7 text-[15px] font-medium text-fg transition-colors hover:bg-hover">See how it works</Link>
         </div>
         <div data-fade data-reveal className="mx-auto mt-14 max-w-md rounded-3xl border border-border bg-surface-2/80 p-5 text-left backdrop-blur">
           <p className="text-[15px] font-medium text-fg">Bring a CSV or Excel file</p>

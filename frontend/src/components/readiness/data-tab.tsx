@@ -25,7 +25,7 @@ export function DataTab({ datasetId, version }: { datasetId: string; version: st
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <div role="group" aria-label="Which data" className="flex rounded-full bg-surface-2 p-1">{(["working", "original"] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v); setPage(1); }} className={cn("rounded-full px-4 py-1.5 text-sm font-medium transition-colors", view === v ? "bg-white text-fg shadow-sm" : "text-muted hover:text-fg")}>{v === "working" ? "Working data" : "Original text"}</button>)}</div>
+        <div role="group" aria-label="Which data" className="flex rounded-full bg-surface-2 p-1">{(["working", "original"] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v); setPage(1); }} className={cn("rounded-full px-4 py-1.5 text-sm font-medium transition-colors", view === v ? "bg-surface text-fg shadow-sm" : "text-muted hover:text-fg")}>{v === "working" ? "Working data" : "Original text"}</button>)}</div>
         <p className="text-xs text-muted">{view === "working" ? "What the analysis will use, after your approved corrections." : "Every cell exactly as written in the file."}</p>
         <div className="ml-auto flex items-center gap-2 text-sm text-muted"><span className="tabular">Page {page} of {pages}</span>
           <Button size="sm" variant="secondary" aria-label="Previous page" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} icon={<ChevronLeft className="size-4" aria-hidden />} />
