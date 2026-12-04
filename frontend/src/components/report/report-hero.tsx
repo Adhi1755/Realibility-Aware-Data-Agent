@@ -27,6 +27,15 @@ export function ReportHero({ report }: { report: FinalReport }) {
         <p className="mt-3 text-xs text-faint">Generated {fmtDate(report.generated_at, true)} · {report.dataset.original_filename}</p>
       </div>
 
+      {h.plain_answer && h.plain_answer.length > 0 && (
+        <section data-hero-in data-reveal aria-label="The answer in plain words" className="rounded-3xl border border-accent/25 bg-accent-soft p-6 sm:p-8">
+          <Eyebrow>The answer, in plain words</Eyebrow>
+          <div className="mt-3 max-w-3xl space-y-3 text-base leading-relaxed text-fg sm:text-lg">
+            {h.plain_answer.map((p, i) => <p key={i}>{p}</p>)}
+          </div>
+        </section>
+      )}
+
       <div className="grid gap-8 rounded-3xl border border-border bg-surface p-8 shadow-soft sm:p-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16">
         <div data-hero-in data-reveal>
           <Eyebrow>Reliability</Eyebrow>

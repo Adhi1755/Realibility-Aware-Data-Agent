@@ -49,9 +49,15 @@ export function buildQueryScript(rec: ExecutionRecord): Script {
   return { steps, paragraphs: p.filter(Boolean) };
 }
 
-export function buildReportScript(h: { total_runs: number }, supporting: string): Script {
+/**
+ * The conversational lead-in to a reliability report. When the backend supplied a plain-language answer
+ * (`headline.plain_answer`) that is what the user reads first; older stored reports fall back to a generic summary.
+ */
+export function buildReportScript(h: { total_runs: number; plain_answer?: string[] }, supporting: string): Script {
+  const steps = ["Planned the analysis", `Ran ${h.total_runs} defensible versions of it`, "Audited every run independently", "Measured how stable the conclusion is"];
+  if (h.plain_answer && h.plain_answer.length > 0) return { steps, paragraphs: h.plain_answer };
   return {
-    steps: ["Planned the analysis", `Ran ${h.total_runs} defensible specifications`, "Audited every run independently", "Measured how stable the conclusion is"],
+    steps,
     paragraphs: [
       `I didn't just run one model. I tested your question across ${h.total_runs} defensible analyses, changing the covariates, outlier handling and standard errors.`,
       supporting,
