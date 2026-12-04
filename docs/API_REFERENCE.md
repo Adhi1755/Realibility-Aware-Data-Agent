@@ -1,4 +1,6 @@
-# RADA — Reliability-Aware Data Agent
+# RADA — API reference (phase by phase)
+
+> Detailed endpoint and design notes per development phase. For the project overview, setup and architecture see the [main README](../README.md).
 
 Upload CSV/XLSX files, fix data-quality problems with approved transformations, ask questions in plain language, and get answers
 that are computed deterministically, independently re-checked, and — for effect questions — scored for how reliable the conclusion is
