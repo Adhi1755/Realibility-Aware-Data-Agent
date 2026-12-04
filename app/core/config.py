@@ -97,6 +97,9 @@ class Settings(BaseSettings):
     auth_login_max_attempts: int = 8  # failed sign-ins per client + email ...
     auth_login_window_seconds: float = 300.0  # ... within this window, then 429
 
+    # Sign in with Google (Google Identity Services). Create an OAuth 2.0 Web client at console.cloud.google.com; empty = disabled.
+    google_client_id: str | None = None
+
     # Workflow / API layer
     workflow_default_seed: int = 42
     workflow_poll_interval_seconds: float = 0.25
