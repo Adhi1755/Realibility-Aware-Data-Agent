@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils/cn";
 
 type P = { x: number; y: number; len: number; w: number; a: number; speed: number; sway: number; phase: number; color: string; alpha: number };
 
-const COLORS = ["#4285f4", "#1a56db", "#8ab4f8", "#a8c7fa", "#5b8def"];
+const COLORS = ["#8b5cf6", "#6d28d9", "#c4b5fd", "#d8b4fe", "#e879f9"];
 
 /**
  * Antigravity-style particle field: tiny blue dashes that drift upward and are gently pushed away from the pointer.

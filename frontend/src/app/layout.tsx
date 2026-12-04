@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "RADA tests whether an analytical conclusion survives reasonable analytical choices: multiverse analysis, independent audit, sensitivity and a transparent reliability score.",
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#fbf9f6" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
