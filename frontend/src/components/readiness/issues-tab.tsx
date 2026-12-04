@@ -8,7 +8,7 @@ import { Section } from "@/components/ui/section";
 import { readiness } from "@/lib/api";
 import type { ColumnReadiness, ReadinessReport, TransformSpecInput } from "@/types/api";
 
-const field = "h-9 rounded-lg border border-border-strong bg-white px-3 text-sm outline-none focus:border-fg";
+const field = "h-9 rounded-lg border border-border-strong bg-surface px-3 text-sm outline-none focus:border-fg";
 
 function Rows({ cols, rows, nums }: { cols: string[]; rows: (string | null)[][]; nums: number[] }) {
   return (

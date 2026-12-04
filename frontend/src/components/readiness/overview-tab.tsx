@@ -13,7 +13,7 @@ const TASKS: { value: TaskSpec["type"] | ""; label: string }[] = [
   { value: "", label: "General (no specific analysis)" }, { value: "eda", label: "Exploratory analysis" }, { value: "correlation", label: "Correlation" },
   { value: "regression", label: "Linear regression" }, { value: "classification", label: "Classification" }, { value: "time_series", label: "Time series" },
 ];
-const field = "h-9 rounded-lg border border-border-strong bg-white px-3 text-sm outline-none focus:border-fg";
+const field = "h-9 rounded-lg border border-border-strong bg-surface px-3 text-sm outline-none focus:border-fg";
 
 function Tile({ label, value, hint, tone }: { label: string; value: string; hint?: string; tone?: "warn" | "fail" | "ok" }) {
   return <div className="rounded-2xl border border-border bg-surface-2/50 px-4 py-3.5"><p className="text-xs text-faint">{label}</p><p className={`tabular mt-1 text-xl font-semibold tracking-tight ${tone === "warn" ? "text-warn" : tone === "fail" ? "text-fail" : tone === "ok" ? "text-ok" : "text-fg"}`}>{value}</p>{hint && <p className="mt-0.5 text-[11px] text-faint">{hint}</p>}</div>;

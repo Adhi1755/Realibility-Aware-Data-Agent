@@ -4,54 +4,54 @@
 @import "@fontsource/poppins/600.css";
 @import "@fontsource/poppins/700.css";
 
-/* RADA theme: pure white, near-black type and black pill actions; blue appears only as drifting particles, glow and links. */
+/* RADA theme: warm ivory surfaces, espresso type and actions, violet accent (dark mode: charcoal with a soft lavender accent). */
 :root,
 [data-theme="light"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f6f7fb;
-  --sidebar: #f6f7fb;
-  --border: #e8eaf0;
-  --border-strong: #d5d9e3;
-  --fg: #121317;
-  --muted: #45474d;
-  --faint: #80838c;
-  --accent: #1a56db;
+  --bg: #fbf9f6;
+  --surface: #fffefc;
+  --surface-2: #f3efe9;
+  --sidebar: #f3efe9;
+  --border: #e9e3da;
+  --border-strong: #d6cdc0;
+  --fg: #1c1917;
+  --muted: #57534e;
+  --faint: #8a837b;
+  --accent: #6d28d9;
   --accent-fg: #ffffff;
-  --accent-soft: rgb(26 86 219 / 0.08);
-  --action: #121317;
+  --accent-soft: rgb(109 40 217 / 0.08);
+  --action: #1c1917;
   --action-fg: #ffffff;
   --ok: #16794f;
   --warn: #96590a;
   --fail: #c0392b;
-  --hover: rgb(18 19 23 / 0.055);
-  --user: #f1f3f9;
-  --glow: rgb(66 133 244 / 0.28);
-  --shadow: 0 1px 2px rgb(18 19 23 / 0.04), 0 10px 32px rgb(26 86 219 / 0.07);
+  --hover: rgb(28 25 23 / 0.055);
+  --user: #f1ece4;
+  --glow: rgb(139 92 246 / 0.28);
+  --shadow: 0 1px 2px rgb(28 25 23 / 0.04), 0 10px 32px rgb(109 40 217 / 0.07);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0b0c10;
-  --surface: #121419;
-  --surface-2: #181b22;
-  --sidebar: #0f1116;
-  --border: #23262f;
-  --border-strong: #343845;
-  --fg: #f4f5f8;
-  --muted: #b8bcc8;
-  --faint: #838897;
-  --accent: #8ab4f8;
-  --accent-fg: #0b0c10;
-  --accent-soft: rgb(138 180 248 / 0.14);
-  --action: #f4f5f8;
-  --action-fg: #121317;
+  --bg: #14110f;
+  --surface: #1c1815;
+  --surface-2: #25201c;
+  --sidebar: #191512;
+  --border: #332d27;
+  --border-strong: #4a423a;
+  --fg: #f5f1ec;
+  --muted: #c7bfb5;
+  --faint: #8f857a;
+  --accent: #c4b5fd;
+  --accent-fg: #14110f;
+  --accent-soft: rgb(196 181 253 / 0.14);
+  --action: #f5f1ec;
+  --action-fg: #1c1917;
   --ok: #5fd6a1;
   --warn: #e6b866;
   --fail: #f38b80;
-  --hover: rgb(255 255 255 / 0.07);
-  --user: #1a1d25;
-  --glow: rgb(66 133 244 / 0.3);
+  --hover: rgb(255 245 235 / 0.07);
+  --user: #2a241f;
+  --glow: rgb(139 92 246 / 0.3);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 36px rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
@@ -112,7 +112,7 @@ h1, h2 {
 }
 
 ::selection {
-  background: rgb(37 99 235 / 0.3);
+  background: rgb(124 58 237 / 0.3);
 }
 
 textarea:focus-visible {
@@ -134,12 +134,12 @@ textarea:focus-visible {
 .app-canvas {
   position: relative;
   background:
-    radial-gradient(50% 35% at 92% 0%, rgb(66 133 244 / 0.09), transparent 70%),
+    radial-gradient(50% 35% at 92% 0%, rgb(139 92 246 / 0.09), transparent 70%),
     var(--bg);
 }
 [data-theme="dark"] .app-canvas {
   background:
-    radial-gradient(50% 35% at 92% 0%, rgb(66 133 244 / 0.16), transparent 70%),
+    radial-gradient(50% 35% at 92% 0%, rgb(139 92 246 / 0.16), transparent 70%),
     var(--bg);
 }
 .sidebar-pane {
@@ -179,7 +179,7 @@ textarea:focus-visible {
   inset: -14px;
   z-index: -1;
   border-radius: 2.6rem;
-  background: conic-gradient(from var(--ang, 0deg), rgb(66 133 244 / 0.55), rgb(138 180 248 / 0.3), rgb(161 140 255 / 0.35), rgb(66 133 244 / 0.55));
+  background: conic-gradient(from var(--ang, 0deg), rgb(139 92 246 / 0.55), rgb(196 181 253 / 0.3), rgb(232 121 249 / 0.35), rgb(139 92 246 / 0.55));
   filter: blur(26px);
   opacity: 0.6;
   animation: ang-spin 12s linear infinite;
@@ -197,7 +197,7 @@ textarea:focus-visible {
   inset: -1.5px;
   z-index: -1;
   border-radius: calc(1.75rem + 1.5px);
-  background: conic-gradient(from var(--ang, 0deg), rgb(18 19 23 / 0.1), rgb(66 133 244 / 0.9), rgb(18 19 23 / 0.1) 40%, rgb(138 180 248 / 0.7) 70%, rgb(18 19 23 / 0.1));
+  background: conic-gradient(from var(--ang, 0deg), rgb(28 25 23 / 0.1), rgb(139 92 246 / 0.9), rgb(28 25 23 / 0.1) 40%, rgb(196 181 253 / 0.7) 70%, rgb(28 25 23 / 0.1));
   animation: ang-spin 6s linear infinite;
 }
 @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -222,7 +222,7 @@ textarea:focus-visible {
   -webkit-backdrop-filter: blur(14px);
 }
 .text-aurora {
-  background: linear-gradient(100deg, #121317 0%, #1a56db 50%, #121317 100%);
+  background: linear-gradient(100deg, #1c1917 0%, #6d28d9 50%, #1c1917 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -230,7 +230,7 @@ textarea:focus-visible {
   animation: aurora-shift 6s linear infinite;
 }
 .text-aurora-light {
-  background: linear-gradient(100deg, #121317 0%, #4285f4 50%, #121317 100%);
+  background: linear-gradient(100deg, #1c1917 0%, #8b5cf6 50%, #1c1917 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -246,7 +246,7 @@ textarea:focus-visible {
 .lift:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
-  box-shadow: 0 14px 40px rgb(26 86 219 / 0.14);
+  box-shadow: 0 14px 40px rgb(109 40 217 / 0.14);
 }
 .pulse-ring {
   position: relative;
@@ -307,7 +307,7 @@ dialog {
   color: var(--fg);
 }
 dialog::backdrop {
-  background: rgb(31 30 29 / 0.4);
+  background: rgb(28 25 23 / 0.45);
 }
 
 @keyframes spark-spin {
@@ -415,9 +415,9 @@ dialog::backdrop {
   opacity: 0.75;
   will-change: transform;
 }
-.mesh i:nth-child(1) { width: 34rem; height: 34rem; left: -8%; top: -12%; background: radial-gradient(circle, rgb(66 133 244 / 0.55), transparent 65%); animation: mesh-a 16s ease-in-out infinite alternate; }
-.mesh i:nth-child(2) { width: 30rem; height: 30rem; right: -6%; top: 4%; background: radial-gradient(circle, rgb(138 180 248 / 0.6), transparent 65%); animation: mesh-b 20s ease-in-out infinite alternate; }
-.mesh i:nth-child(3) { width: 28rem; height: 28rem; left: 38%; bottom: -18%; background: radial-gradient(circle, rgb(161 140 255 / 0.4), transparent 65%); animation: mesh-c 24s ease-in-out infinite alternate; }
+.mesh i:nth-child(1) { width: 34rem; height: 34rem; left: -8%; top: -12%; background: radial-gradient(circle, rgb(139 92 246 / 0.55), transparent 65%); animation: mesh-a 16s ease-in-out infinite alternate; }
+.mesh i:nth-child(2) { width: 30rem; height: 30rem; right: -6%; top: 4%; background: radial-gradient(circle, rgb(196 181 253 / 0.6), transparent 65%); animation: mesh-b 20s ease-in-out infinite alternate; }
+.mesh i:nth-child(3) { width: 28rem; height: 28rem; left: 38%; bottom: -18%; background: radial-gradient(circle, rgb(232 121 249 / 0.4), transparent 65%); animation: mesh-c 24s ease-in-out infinite alternate; }
 @keyframes mesh-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(18%, 14%, 0) scale(1.2); } }
 @keyframes mesh-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-16%, 18%, 0) scale(0.9); } }
 @keyframes mesh-c { from { transform: translate3d(0, 0, 0) scale(0.9); } to { transform: translate3d(-22%, -12%, 0) scale(1.25); } }
@@ -451,7 +451,7 @@ dialog::backdrop {
 @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 
 /* "Working" indicator: travelling gradient bar and bouncing dots. */
-.think-bar { height: 3px; border-radius: 9999px; background: linear-gradient(90deg, transparent, var(--accent), #8ab4f8, transparent); background-size: 200% 100%; animation: think-slide 1.6s linear infinite; }
+.think-bar { height: 3px; border-radius: 9999px; background: linear-gradient(90deg, transparent, var(--accent), #c4b5fd, transparent); background-size: 200% 100%; animation: think-slide 1.6s linear infinite; }
 @keyframes think-slide { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .think-dots span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 9999px; background: var(--fg); animation: think-bounce 1.2s ease-in-out infinite; }
 .think-dots span:nth-child(2) { animation-delay: 0.15s; }
@@ -459,7 +459,7 @@ dialog::backdrop {
 @keyframes think-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-5px); opacity: 1; } }
 
 /* Scroll progress hairline. */
-.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #121317, #4285f4); pointer-events: none; }
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #1c1917, #8b5cf6); pointer-events: none; }
 
 /* Global safety net: with reduced motion everything settles instantly and nothing loops. */
 @media (prefers-reduced-motion: reduce) {

@@ -38,7 +38,7 @@ function NavList({ id, onNavigate }: { id: string; onNavigate?: () => void }) {
             aria-disabled={disabled || undefined}
             className={cn(
               "flex items-center gap-2.5 rounded-2xl border border-transparent px-3 py-2.5 text-sm text-muted transition-colors hover:bg-hover hover:text-fg",
-              active && "border-border bg-white text-fg shadow-sm",
+              active && "border-border bg-surface text-fg shadow-sm",
               disabled && "opacity-50",
             )}>
             <Icon className="size-4" aria-hidden />

@@ -41,6 +41,10 @@ class Headline(BaseModel):
     effect_median: float | None
     main_sensitivity_factor: str | None
     summary: str = Field(description="Plain-language, deterministic summary sentence(s).")
+    plain_answer: list[str] = Field(
+        default_factory=list,
+        description="The answer to the user's question in everyday language, as short paragraphs (answer, size, other factors, confidence, caveat).",
+    )
 
 
 class SupportingRuns(BaseModel):

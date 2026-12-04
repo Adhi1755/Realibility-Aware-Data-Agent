@@ -36,6 +36,14 @@ class LoginRequest(BaseModel):
         return v.strip().lower()
 
 
+class GoogleLoginRequest(BaseModel):
+    credential: str = Field(min_length=20, max_length=8192, description="The Google ID token (JWT) returned by Google Identity Services.")
+
+
+class AuthConfig(BaseModel):
+    google_client_id: str | None = Field(description="OAuth client id the frontend should use for 'Sign in with Google'; null when disabled.")
+
+
 class UserRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

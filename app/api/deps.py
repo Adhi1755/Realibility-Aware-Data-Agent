@@ -13,6 +13,7 @@ from app.core.security import load_or_create_dev_secret
 from app.db.session import get_db, get_sessionmaker
 from app.models import Analysis, AnalysisRun, Dataset, QueryExecution, User
 from app.services.auth_service import AuthService, LoginThrottle
+from app.services.google_identity import GoogleVerifier, make_google_verifier
 from app.services.analysis_planner import AnalysisPlanner
 from app.services.analysis_service import AnalysisService
 from app.services.audit_service import AuditService
@@ -61,12 +62,17 @@ def get_login_throttle() -> LoginThrottle:
     return LoginThrottle(settings.auth_login_max_attempts, settings.auth_login_window_seconds)
 
 
+def get_google_verifier() -> GoogleVerifier:
+    return make_google_verifier(get_settings().google_client_id)
+
+
 def get_auth_service(
     session: DbSession,
     secret: Annotated[str, Depends(get_auth_secret)],
     throttle: Annotated[LoginThrottle, Depends(get_login_throttle)],
+    google_verifier: Annotated[GoogleVerifier, Depends(get_google_verifier)],
 ) -> AuthService:
-    return AuthService(session, secret, get_settings().auth_token_ttl_minutes * 60, throttle)
+    return AuthService(session, secret, get_settings().auth_token_ttl_minutes * 60, throttle, google_verifier)
 
 
 AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
