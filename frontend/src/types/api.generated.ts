@@ -1390,7 +1390,10 @@ export interface components {
         AuditVerdict: "PASS" | "PASS_WITH_WARNING" | "FAIL";
         /** Body_datasets_upload_dataset */
         Body_datasets_upload_dataset: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** BooleanStats */
@@ -2238,6 +2241,11 @@ export interface components {
              * @description Plain-language, deterministic summary sentence(s).
              */
             summary: string;
+            /**
+             * Plain Answer
+             * @description The answer to the user's question in everyday language, as short paragraphs (answer, size, other factors, confidence, caveat).
+             */
+            plain_answer?: string[];
         };
         /** HealthResponse */
         HealthResponse: {
@@ -3652,6 +3660,15 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

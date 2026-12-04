@@ -115,6 +115,16 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -4950,6 +4960,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File"
           }
@@ -7108,6 +7119,14 @@
             "type": "string",
             "title": "Summary",
             "description": "Plain-language, deterministic summary sentence(s)."
+          },
+          "plain_answer": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Plain Answer",
+            "description": "The answer to the user's question in everyday language, as short paragraphs (answer, size, other factors, confidence, caveat)."
           }
         },
         "type": "object",
