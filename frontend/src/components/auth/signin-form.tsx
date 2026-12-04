@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck, User } fro
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { GoogleButton } from "@/components/auth/google-button";
 import { Logo } from "@/components/layout/logo";
 import { FloatField } from "@/components/ui/float-field";
 import { useMotion } from "@/hooks/use-gsap";
@@ -22,7 +23,7 @@ function Field({ id, label, icon, children }: { id: string; label: string; icon:
     </div>
   );
 }
-const input = "h-12 w-full rounded-2xl border border-border bg-surface-2/70 pl-11 pr-4 text-[15px] text-fg outline-none transition-[border-color,background-color] placeholder:text-faint hover:border-border-strong focus:border-fg focus:bg-white";
+const input = "h-12 w-full rounded-2xl border border-border bg-surface-2/70 pl-11 pr-4 text-[15px] text-fg outline-none transition-[border-color,background-color] placeholder:text-faint hover:border-border-strong focus:border-fg focus:bg-surface";
 
 /** Compact floating card (not a full-screen layout) with a sliding sign-in / sign-up switch. */
 export function SignInForm() {
@@ -59,21 +60,21 @@ export function SignInForm() {
 
   const signin = mode === "signin";
   return (
-    <div ref={root} className="relative flex min-h-dvh flex-col overflow-hidden bg-white text-fg">
+    <div ref={root} className="relative flex min-h-dvh flex-col overflow-hidden bg-surface text-fg">
       <FloatField density={55} />
       <div className="orb -right-24 -top-24 size-[26rem]" aria-hidden />
       <header className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
-        <Link href="/" className="group inline-flex h-10 items-center gap-2 rounded-full border border-border-strong bg-white/80 pl-3 pr-4 text-sm font-medium text-fg backdrop-blur transition-colors hover:bg-hover">
+        <Link href="/" className="group inline-flex h-10 items-center gap-2 rounded-full border border-border-strong bg-surface/80 pl-3 pr-4 text-sm font-medium text-fg backdrop-blur transition-colors hover:bg-hover">
           <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />Back to home
         </Link>
         <Logo />
       </header>
 
       <main id="main" className="relative z-10 flex flex-1 items-center justify-center px-5 pb-10">
-        <div data-card className="spin-border w-full max-w-[26rem] shadow-[0_30px_90px_rgb(26_86_219/0.14)]">
-          <div className="rounded-[1.75rem] bg-white/90 p-7 backdrop-blur-xl sm:p-8">
+        <div data-card className="spin-border w-full max-w-[26rem] shadow-[0_30px_90px_rgb(109_40_217/0.14)]">
+          <div className="rounded-[1.75rem] bg-surface/90 p-7 backdrop-blur-xl sm:p-8">
             <div role="tablist" aria-label="Account" className="relative grid grid-cols-2 rounded-full bg-surface-2 p-1" data-fade>
-              <span aria-hidden className={cn("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-sm transition-transform duration-300 ease-out", !signin && "translate-x-full")} />
+              <span aria-hidden className={cn("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-surface shadow-sm transition-transform duration-300 ease-out", !signin && "translate-x-full")} />
               {(["signin", "signup"] as const).map((m) => (
                 <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => switchTo(m)}
                   className={cn("relative z-10 h-10 rounded-full text-sm font-medium transition-colors", mode === m ? "text-fg" : "text-muted hover:text-fg")}>{m === "signin" ? "Sign in" : "Sign up"}</button>
@@ -83,7 +84,11 @@ export function SignInForm() {
             <h1 data-fade className="display mt-7 text-[1.9rem]">{signin ? "Welcome back" : "Create your account"}</h1>
             <p data-fade className="mt-1.5 text-sm text-muted">{signin ? "Sign in to continue to your analyses." : "Start analyzing your data in under a minute."}</p>
 
-            <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+            <div data-fade className="mt-6">
+              <GoogleButton disabled={busy} onSuccess={() => router.replace("/chat")} onError={setError} />
+            </div>
+
+            <form onSubmit={submit} className="space-y-4" noValidate>
               {!signin && (
                 <div data-fade><Field id="name" label="Name" icon={<User className="size-[18px]" aria-hidden />}>
                   <input id="name" autoComplete="name" className={input} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ada Lovelace" />

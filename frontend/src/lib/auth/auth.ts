@@ -13,7 +13,7 @@ export class AuthError extends Error {}
 
 type TokenResponse = { access_token: string; user: { email: string; name: string } };
 
-async function authenticate(path: "/auth/login" | "/auth/register", body: Record<string, string>): Promise<Session> {
+async function authenticate(path: "/auth/login" | "/auth/register" | "/auth/google", body: Record<string, string>): Promise<Session> {
   try {
     const out = await apiFetch<TokenResponse>(path, { method: "POST", body });
     const session: Session = { email: out.user.email, name: out.user.name };
@@ -33,6 +33,9 @@ export const signUp = (name: string, email: string, password: string) =>
   authenticate("/auth/register", { name: name.trim(), email: email.trim(), password });
 
 export const signIn = (email: string, password: string) => authenticate("/auth/login", { email: email.trim(), password });
+
+/** `credential` is the ID token Google Identity Services hands to the page; the backend verifies it with Google. */
+export const signInWithGoogle = (credential: string) => authenticate("/auth/google", { credential });
 
 export function signOut() {
   clearSession();
