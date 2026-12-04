@@ -25,6 +25,7 @@ from app.schemas.report import (
     Headline,
     SupportingRuns,
 )
+from app.services.plain_answer import build_plain_answer
 from app.services.reliability import DISCLAIMER
 from app.services.run_records import RunRecord, conclusion_of
 
@@ -89,7 +90,12 @@ def headline_summary(report: ReliabilityReport, support: SupportingRuns) -> str:
     return " ".join(parts)
 
 
-def build_headline(report: ReliabilityReport, support: SupportingRuns) -> Headline:
+def build_headline(
+    report: ReliabilityReport,
+    support: SupportingRuns,
+    primary_result: AnalysisResult | None = None,
+    sensitivity: SensitivityReport | None = None,
+) -> Headline:
     e = report.effect
     return Headline(
         reliability_score=report.reliability_score,
@@ -106,6 +112,9 @@ def build_headline(report: ReliabilityReport, support: SupportingRuns) -> Headli
         effect_median=e.median if e else None,
         main_sensitivity_factor=report.main_sensitivity_factor,
         summary=headline_summary(report, support),
+        plain_answer=build_plain_answer(
+            result=primary_result, report=report, supporting_runs=support.count, sensitivity=sensitivity
+        ),
     )
 
 
@@ -134,7 +143,7 @@ def build_final_report(
         dataset=dataset,
         plan=plan,
         primary_result=primary_result,
-        headline=build_headline(reliability, support),
+        headline=build_headline(reliability, support, primary_result, sensitivity),
         reliability=reliability,
         supporting_runs=support,
         audit=summarize_audits(audits),
