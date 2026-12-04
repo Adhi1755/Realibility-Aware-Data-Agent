@@ -64,7 +64,8 @@ export function ChatReport({ analysisId }: { analysisId: string }) {
   if (r.headline.valid_runs === 0) {
     return (
       <div className="space-y-3">
-        <EmptyState title="Reliability could not be established" body="None of the analytical specifications passed the audit. RADA cannot support a reliable conclusion from this analysis." />
+        <EmptyState title="Reliability could not be established" body={r.headline.plain_answer?.[0] ?? "None of the analytical specifications passed the audit. RADA cannot support a reliable conclusion from this analysis."} />
+        {r.headline.plain_answer?.[1] && <p className="text-sm leading-relaxed text-muted">{r.headline.plain_answer[1]}</p>}
         <AuditSummary audit={r.audit} />
       </div>
     );

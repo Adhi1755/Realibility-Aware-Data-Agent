@@ -127,9 +127,17 @@ def build_plain_answer(
     supporting_runs: int,
     sensitivity: SensitivityReport | None = None,
 ) -> list[str]:
-    """Short paragraphs, in reading order: the answer, its size, what else matters, how sure, and the caveat."""
-    if result is None or report.valid_runs == 0:
-        return []
+    """Short paragraphs, in reading order: the answer, its size, what else matters, how sure, and the caveat.
+
+    When nothing valid was produced the paragraphs explain that, and what to try next, instead of staying silent.
+    """
+    if report.valid_runs == 0 or result is None:
+        return [
+            "I could not give you a trustworthy answer to this question. Every version of the analysis I tried either failed "
+            "to run or did not pass the independent checks.",
+            "This usually means the columns involved have too many missing values, too little variation, or too few rows. "
+            "Try the Data readiness view to clean the columns involved, or ask about a different pair of columns.",
+        ]
     conclusion = report.dominant_conclusion
     paragraphs = [
         " ".join(s for s in (_direct_answer(result, conclusion), _size_sentence(result, report, conclusion)) if s),

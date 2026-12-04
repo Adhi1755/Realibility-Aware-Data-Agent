@@ -38,7 +38,7 @@ def test_other_significant_factors_are_named_as_drivers():
     assert "58%" in text
 
 
-def test_no_valid_runs_gives_no_answer():
+def test_no_valid_runs_explains_what_to_do_next():
     recs = [make_record(i, verdict=AuditVerdict.FAIL, result=None) for i in range(4)]
-    r = _build(recs)
-    assert r.headline.plain_answer == []
+    text = " ".join(_build(recs).headline.plain_answer)
+    assert "could not give you a trustworthy answer" in text and "Data readiness" in text
